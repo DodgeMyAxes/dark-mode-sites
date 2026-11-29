@@ -94,6 +94,8 @@ const DMS_SITES = [
   { id: "leboncoin", name: "leboncoin", domains: ["leboncoin.fr"], htmlAttr: { name: "data-theme", value: "dark" } },
   // Tailscale : connexion (login.tailscale.com), console d'administration et site public
   { id: "tailscale", name: "Tailscale", domains: ["tailscale.com"] },
+  // EDF : espace particuliers (particulier.edf.fr), connexion et reste du site edf.fr
+  { id: "edf", name: "EDF", domains: ["edf.fr"] },
   // Forum PPBO (PunBB) : inversion, avec retouches (cherché avant le reste du site)
   {
     id: "ppbo-forum",
