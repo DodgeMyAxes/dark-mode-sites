@@ -423,3 +423,23 @@ html:not(.dms-off) .pokdropdown .pokdd-search {
   border-color: var(--dms-border) !important;
   color: var(--dms-text) !important;
 }
+
+/* --- Confirmation d'une vente d'objet (vendre_objet.php) : texte posé sur le fond de page --- */
+
+html:not(.dms-off) #dynConfirm {
+  color: var(--dms-text) !important;
+}
+
+/* « Annuler » et message d'erreur (rouge), « Confirmer » (vert) : trop foncés sur fond sombre */
+html:not(.dms-off) #dynConfirm :is([style*="color:red"], #erreur) {
+  color: #ff8a80 !important;
+}
+
+html:not(.dms-off) #dynConfirm [style*="color:green"] {
+  color: #7fd47f !important;
+}
+
+/* Compteurs du cadre du dresseur (pièces, écailles, heure) : liens noirs */
+html:not(.dms-off) #cadreInfos a {
+  color: var(--dms-text) !important;
+}
