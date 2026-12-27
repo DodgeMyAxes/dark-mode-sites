@@ -556,3 +556,39 @@ html:not(.dms-off) img[src*="badges_bouton.png"] {
   filter: invert(0.88) hue-rotate(180deg);
   border-radius: 4px;
 }
+
+/* --- Profil d'un dresseur (profil.php) : même habillage que « Mon compte » --- */
+
+/* Infos, clan, équipe : inversion sous le bandeau et dans la partie opaque de l'image seulement
+   (ses marges transparentes donnaient un cadre clair) */
+html:not(.dms-off) :is([style*="bg_inf_dress"], [style*="bg_sn_clan"])::before {
+  inset: 34px 5px 6px;
+}
+
+html:not(.dms-off) [style*="bg_sn_equi"]::before {
+  inset: 34px 5px 1px;
+}
+
+/* Ses Pokémon, Favoris et collections : fond uni #f4f4f4 sous le bandeau ; même gris que les cadres voisins */
+html:not(.dms-off) [style*="tit_ses_pok_dr"] {
+  background-color: #272727 !important;
+  border-color: var(--dms-border) !important;
+  color: var(--dms-text) !important;
+}
+
+/* Poké Balls derrière les Pokémon : assombries comme dans l'onglet Équipe. Copie filtrée de l'image
+   plutôt que backdrop-filter, trop lourd pour des centaines de cases. */
+html:not(.dms-off) :is([style*="tit_ses_pok_dr"] .pkmn-cell, [style*="bg_sn_equi"] td[background*="ball.gif"]) {
+  position: relative;
+  isolation: isolate;
+}
+
+html:not(.dms-off) :is([style*="tit_ses_pok_dr"] .pkmn-cell, [style*="bg_sn_equi"] td[background*="ball.gif"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: inherit;
+  filter: invert(0.88) hue-rotate(180deg);
+  pointer-events: none;
+}
