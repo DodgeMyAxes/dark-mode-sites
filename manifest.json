@@ -228,7 +228,7 @@
       "matches": ["*://ppbo.ws/*", "*://*.ppbo.ws/*"],
       "exclude_matches": ["*://ppbo.ws/forum/*", "*://*.ppbo.ws/forum/*"],
       "css": ["content/sites/ppbo.css"],
-      "js": ["sites.js", "content/toggle.js"],
+      "js": ["sites.js", "content/toggle.js", "content/sites/ppbo.js"],
       "run_at": "document_start",
       "all_frames": true
     }

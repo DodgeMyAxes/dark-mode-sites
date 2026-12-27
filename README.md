@@ -40,6 +40,7 @@ Chaque nouvelle signature demande d'augmenter `version` dans `manifest.json`.
 
 - `content/dark.css` : inverse les couleurs de la page (clair → sombre) et ré-inverse images, vidéos et iframes pour garder leurs vraies couleurs. Actif dès le chargement, sans flash blanc.
 - `content/sites/<site>.css` : retouches propres à un site (ex. logo eBay en couleurs).
+- `content/sites/ppbo.js` : sépare les milliers dans les nombres de PPBO (2700000 → 2 700 000), à l'affichage seulement ; coupé avec le mode sombre du site.
 - `content/toggle.js` : ajoute la classe `dms-off` sur `<html>` quand le site est désactivé, et `dms-native` quand la page est déjà sombre (l'inversion la rendrait claire). Il agit aussi dans les iframes des sites pris en charge, par exemple la description des annonces eBay (`ebaydesc.com`).
 - Règles CSS de site : toujours préfixées par `html:not(.dms-off, .dms-native)`.
 - `icons/` : icône de l'extension. `icon.svg` (grandes tailles) et `icon-16.svg` (barre d'outils, simplifiée) sont les sources ; les PNG en sont tirés.

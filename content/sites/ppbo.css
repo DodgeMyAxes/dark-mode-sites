@@ -467,3 +467,13 @@ html:not(.dms-off) #content:has(#players) .titre {
 html:not(.dms-off) :is(.souscontent .green, #players a:not(:hover)) {
   color: #7fd47f !important;
 }
+
+/* --- Milliers séparés dans les nombres (ppbo.js) : la tranche garde la couleur du nombre --- */
+
+html:not(.dms-off) .dms-milliers {
+  margin-left: 0.25em;
+}
+
+html:not(.dms-off) :is(#dhtmltooltip, .modal-content, .modal-delete-collec, body) .dms-milliers {
+  color: inherit !important;
+}
