@@ -451,3 +451,19 @@ html:not(.dms-off) #dynConfirm [style*="color:green"] {
 html:not(.dms-off) #cadreInfos a {
   color: var(--dms-text) !important;
 }
+
+/* --- Death-Matchs (arene_dm.php) : panneaux vert pâle, titre et textes foncés --- */
+
+html:not(.dms-off) :is(.souscontent, #players) {
+  background-color: var(--dms-surface) !important;
+  border-color: var(--dms-border) !important;
+  color: var(--dms-text) !important;
+}
+
+html:not(.dms-off) #content:has(#players) .titre {
+  color: var(--dms-link) !important;
+}
+
+html:not(.dms-off) :is(.souscontent .green, #players a:not(:hover)) {
+  color: #7fd47f !important;
+}
