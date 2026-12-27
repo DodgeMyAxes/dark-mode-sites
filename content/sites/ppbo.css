@@ -576,14 +576,14 @@ html:not(.dms-off) [style*="tit_ses_pok_dr"] {
   color: var(--dms-text) !important;
 }
 
-/* Poké Balls derrière les Pokémon : assombries comme dans l'onglet Équipe. Copie filtrée de l'image
+/* Poké Balls derrière les Pokémon (profil et Stockage) : assombries comme dans l'onglet Équipe. Copie filtrée de l'image
    plutôt que backdrop-filter, trop lourd pour des centaines de cases. */
-html:not(.dms-off) :is([style*="tit_ses_pok_dr"] .pkmn-cell, [style*="bg_sn_equi"] td[background*="ball.gif"]) {
+html:not(.dms-off) :is(.pkmn-cell, [style*="bg_sn_equi"] td[background*="ball.gif"]) {
   position: relative;
   isolation: isolate;
 }
 
-html:not(.dms-off) :is([style*="tit_ses_pok_dr"] .pkmn-cell, [style*="bg_sn_equi"] td[background*="ball.gif"])::before {
+html:not(.dms-off) :is(.pkmn-cell, [style*="bg_sn_equi"] td[background*="ball.gif"])::before {
   content: "";
   position: absolute;
   inset: 0;
