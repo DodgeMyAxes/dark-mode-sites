@@ -192,6 +192,14 @@ html:not(.dms-off) :is(#dhtmltooltip, #boxMessages, #colisee_global, #bloc_carte
   color: var(--dms-text) !important;
 }
 
+/*
+ * Infobulle (fiche d'un Pokémon : ligne « Vie ») : le noir posé sur une valeur devient clair,
+ * qu'il vienne d'une classe, du style ou de <font> ; les autres couleurs explicites restent.
+ */
+html:not(.dms-off) #dhtmltooltip :is(:not([style*="color"], [color]), [style*="black" i], [style*="#000"], [style*="rgb(0,0,0)"], [style*="rgb(0, 0, 0)"], [color="black" i], [color^="#000"], [color="000000"]) {
+  color: var(--dms-text) !important;
+}
+
 /* Fenêtre des collections (Ajouter une collection, Favoris) et confirmation de suppression */
 html:not(.dms-off) :is(.modal-content, .modal-delete-collec, .modal-header) {
   background: var(--dms-surface) !important;
