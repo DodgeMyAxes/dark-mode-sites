@@ -592,3 +592,43 @@ html:not(.dms-off) :is(.pkmn-cell, [style*="bg_sn_equi"] td[background*="ball.gi
   filter: invert(0.88) hue-rotate(180deg);
   pointer-events: none;
 }
+
+/* --- Boutique Écaille Cœur (heartscales.php) : confirmation d'achat posée sur le fond de page --- */
+
+html:not(.dms-off) form[action*="heartscales.php"],
+html:not(.dms-off) form[action*="heartscales.php"] td {
+  color: var(--dms-text) !important;
+}
+
+html:not(.dms-off) form[action*="heartscales.php"] :is([style*="color:red"], #errormsg) {
+  color: #ff8a80 !important;
+}
+
+html:not(.dms-off) form[action*="heartscales.php"] [style*="color:green"] {
+  color: #7fd47f !important;
+}
+
+/* Bannière « plus d'écailles » : bords crème de l'image fondus dans le fond sombre */
+html:not(.dms-off) img[src*="ecaille.jpg"] {
+  filter: brightness(0.85);
+  mask-image: linear-gradient(to right, transparent 8px, #000 40px calc(100% - 40px), transparent calc(100% - 8px)), linear-gradient(#000 60%, transparent 96%);
+  mask-composite: intersect;
+}
+
+/* Fenêtre « Plus de Pièces » : fond blanc, textes noirs, titre vert foncé */
+html:not(.dms-off) #plus_pieces_content .lightbox {
+  background-color: var(--dms-surface) !important;
+}
+
+html:not(.dms-off) #plus_pieces_content [style*="color:#000"] {
+  color: var(--dms-text) !important;
+}
+
+html:not(.dms-off) #plus_pieces_content [style*="#13a004"] {
+  color: #7fd47f !important;
+}
+
+/* « Totalement gratuit » : surligné jaune, texte foncé gardé */
+html:not(.dms-off) #plus_pieces_content [style*="#FFFF2C" i] {
+  color: #111 !important;
+}
