@@ -632,3 +632,33 @@ html:not(.dms-off) #plus_pieces_content [style*="#13a004"] {
 html:not(.dms-off) #plus_pieces_content [style*="#FFFF2C" i] {
   color: #111 !important;
 }
+
+/* --- Épreuve de Méga-Évolution (eventmega.php) : bulle du professeur et cadre des règles --- */
+
+/* Bulle illustrée blanche : inversée dans sa partie opaque seulement */
+html:not(.dms-off) [style*="zonezero_info_bulle"] {
+  position: relative;
+  isolation: isolate;
+  color: var(--dms-text) !important;
+}
+
+html:not(.dms-off) [style*="zonezero_info_bulle"]::before {
+  content: "";
+  position: absolute;
+  inset: 2px 4px 3px 6px;
+  z-index: -1;
+  border-radius: 10px;
+  backdrop-filter: invert(0.88) hue-rotate(180deg);
+  pointer-events: none;
+}
+
+/* Cadre blanc à bord bleu pâle et son bouton « Recommencer » */
+html:not(.dms-off) [style*="c6d5db" i] > [style*="background-color:white"] {
+  background-color: var(--dms-field) !important;
+  border-color: var(--dms-blue-2) !important;
+}
+
+html:not(.dms-off) [style*="c6d5db" i] button[name="reset"] {
+  background-color: transparent !important;
+  color: #ff8a80 !important;
+}
