@@ -662,3 +662,44 @@ html:not(.dms-off) [style*="c6d5db" i] button[name="reset"] {
   background-color: transparent !important;
   color: #ff8a80 !important;
 }
+
+/* --- Colisée (colisee.php) : tableaux des poules et de l'historique, titre, lien noir --- */
+
+html:not(.dms-off) #colisee_global td {
+  color: var(--dms-text) !important;
+}
+
+html:not(.dms-off) #colisee_global :is(h1, a) {
+  color: var(--dms-link) !important;
+}
+
+html:not(.dms-off) #colisee_global :is(table, th, td, .colisee_cadre, .colisee_cadre_poules, #colisee_infos_joueur) {
+  border-color: var(--dms-border) !important;
+}
+
+html:not(.dms-off) #colisee_infos_joueur {
+  background: var(--dms-field) !important;
+  box-shadow: none !important;
+}
+
+/* --- Menu « Navigation » de la carte : images blanches translucides, que l'inversion rendait
+   claires sur les bords et dont le fond rognait le titre ; voile clair léger à la place --- */
+
+html:not(.dms-off) #menu_map [style*="rectangle_"] {
+  background: none !important;
+}
+
+html:not(.dms-off) #menu_map [style*="rectangle_"]::before {
+  inset: 0 auto 0 calc(50% - 42.5px);
+  width: 85px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: none;
+}
+
+html:not(.dms-off) #menu_map [style*="rectangle_haut"]::before {
+  border-radius: 10px 10px 0 0;
+}
+
+html:not(.dms-off) #menu_map img[src*="rectangle_bas"] {
+  opacity: 0.115;
+}
