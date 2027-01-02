@@ -842,11 +842,11 @@ html:not(.dms-off) #navigation_horizenatl li ul {
   background: var(--dms-surface) !important;
 }
 
-/* --- Accueil de l'arène : cartes et boutons, images entières au fond blanc ---
+/* --- Accueil de l'arène et étages du centre commercial : cartes et boutons, images entières au fond blanc ---
    Inversion par-dessus l'image, limitée à la partie opaque (sans l'ombre portée) ;
    l'illustration et le bouton « Entrer » des cartes sont évidés, donc intacts. */
 
-html:not(.dms-off) a:has(> img:is([src*="img_arene.png"], [src*="img_champions.png"], [src*="img_dm.png"], [src*="img_tournoi_hebdo.png"], [src*="img_tournois.png"], [src*="bouton_dernier_combats.png"], [src*="bouton_simulateur_combat.png"], [src*="tes_bdges.png"])) {
+html:not(.dms-off) a:has(> img:is([src*="img_arene.png"], [src*="img_champions.png"], [src*="img_dm.png"], [src*="img_tournoi_hebdo.png"], [src*="img_tournois.png"], [src*="bouton_dernier_combats.png"], [src*="bouton_simulateur_combat.png"], [src*="tes_bdges.png"], [src*="etage0"])) {
   display: inline-block;
   position: relative;
   isolation: isolate;
@@ -854,7 +854,7 @@ html:not(.dms-off) a:has(> img:is([src*="img_arene.png"], [src*="img_champions.p
   will-change: transform;
 }
 
-html:not(.dms-off) a:has(> img:is([src*="img_arene.png"], [src*="img_champions.png"], [src*="img_dm.png"], [src*="img_tournoi_hebdo.png"], [src*="img_tournois.png"], [src*="bouton_dernier_combats.png"], [src*="bouton_simulateur_combat.png"], [src*="tes_bdges.png"]))::after {
+html:not(.dms-off) a:has(> img:is([src*="img_arene.png"], [src*="img_champions.png"], [src*="img_dm.png"], [src*="img_tournoi_hebdo.png"], [src*="img_tournois.png"], [src*="bouton_dernier_combats.png"], [src*="bouton_simulateur_combat.png"], [src*="tes_bdges.png"], [src*="etage0"]))::after {
   content: "";
   position: absolute;
   top: 5px; /* marge haute des images (css2.css) */
@@ -914,4 +914,52 @@ html:not(.dms-off) td[style*="fiche-pkm.png"] [style*="#a890f0"] {
 
 html:not(.dms-off) td[style*="fiche-pkm.png"] [style*="#d87028"] {
   color: #ffbd8a !important;
+}
+
+/* --- Centre commercial --- */
+
+/* Fond à rayons bleu clair : assombri, au ton de celui de l'arène */
+html:not(.dms-off) [style*="cadre-centre-commercial.png"] {
+  background-color: #357082 !important;
+  background-blend-mode: multiply;
+}
+
+/* Cartes des étages : sans marge haute, contrairement à celles de l'arène */
+html:not(.dms-off) a:has(> img[src*="etage0"])::after {
+  top: 0;
+}
+
+html:not(.dms-off) a:has(> img[src*="etage01.png"])::after {
+  clip-path: path(evenodd, "M4 4H154V209H4ZM10 13H149V115H10ZM56 190H99V205H56Z");
+}
+
+html:not(.dms-off) a:has(> img[src*="etage02.png"])::after {
+  clip-path: path(evenodd, "M4 4H154V209H4ZM10 13H149V115H10ZM59 190H102V205H59Z");
+}
+
+html:not(.dms-off) a:has(> img[src*="etage03.png"])::after {
+  clip-path: path(evenodd, "M4 4H154V209H4ZM10 13H149V115H10ZM58 190H101V205H58Z");
+}
+
+html:not(.dms-off) a:has(> img[src*="etage04.png"])::after {
+  clip-path: path(evenodd, "M4 4H154V209H4ZM10 13H149V115H10ZM55 190H98V205H55Z");
+}
+
+/* Titre blanc dessiné dans le bandeau : teinté en bleu-gris. « darken » ne change que le blanc
+   (bandeau et contour plus foncés gardés) ; zone limitée au texte, entre les deux Poké Balls */
+html:not(.dms-off) [style*="bg_centre_commercial.png"] {
+  /* Pas d'isolation : le haut transparent du bandeau se remplirait de la teinte */
+  position: relative;
+}
+
+html:not(.dms-off) [style*="bg_centre_commercial.png"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 176px;
+  width: 332px;
+  height: 100%;
+  background: #9fc3d1;
+  mix-blend-mode: darken;
+  pointer-events: none;
 }
