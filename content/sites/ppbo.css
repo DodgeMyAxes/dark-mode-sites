@@ -703,3 +703,30 @@ html:not(.dms-off) #menu_map [style*="rectangle_haut"]::before {
 html:not(.dms-off) #menu_map img[src*="rectangle_bas"] {
   opacity: 0.115;
 }
+
+/* --- Boutique (achat_pokemon.php) : prix sur bandeau vert clair --- */
+
+/* Vert foncé, pour le prix comme pour « Achat » */
+html:not(.dms-off) [style*="#48b868"] {
+  background: #1f6b3a !important;
+  border-bottom-color: #2f8f52 !important;
+}
+
+html:not(.dms-off) [style*="#48b868"],
+html:not(.dms-off) [style*="#48b868"] :is(a, a span) {
+  color: #fff !important;
+}
+
+/* Cases des Pokémon : cadre illustré clair inversé sous le contenu (noms illisibles sinon) */
+html:not(.dms-off) .bg_ach_pok {
+  isolation: isolate;
+}
+
+html:not(.dms-off) .bg_ach_pok::before {
+  content: "";
+  position: absolute;
+  inset: 1px 1px 2px;
+  z-index: -1;
+  backdrop-filter: invert(0.88) hue-rotate(180deg);
+  pointer-events: none;
+}
