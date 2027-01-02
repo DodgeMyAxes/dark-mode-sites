@@ -157,10 +157,74 @@ html:not(.dms-off) #cadreInfos {
   border-radius: 4px;
 }
 
-/* Icônes du cadre du dresseur sur fond blanc : atténuées et arrondies */
+/* Coins arrondis aussi pour l'inversion, sinon un pixel blanc reste à chaque coin */
+html:not(.dms-off) #cadreInfos::before {
+  border-radius: 4px;
+}
+
+/* Pièce, écaille et horloge, dessinées dans l'image du cadre : reposées telles quelles par-dessus
+   l'inversion, découpées au pixel près (302 px de large, image centrée dans le cadre) */
+html:not(.dms-off) #cadreInfos::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(50% - 151px);
+  z-index: -1;
+  width: 302px;
+  height: 100px;
+  background: inherit;
+  background-color: transparent;
+  clip-path: path("M198 32H202V33H198ZM196 33H204V34H196ZM195 34H205V35H195ZM194 35H206V37H194ZM193 37H207V41H193ZM194 41H206V43H194ZM195 43H205V44H195ZM196 44H204V45H196ZM198 45H202V46H198ZM195 53H199V54H195ZM193 54H201V55H193ZM192 55H202V56H192ZM191 56H202V59H191ZM204 58H209V59H204ZM190 59H211V60H190ZM190 60H212V61H190ZM190 61H213V63H190ZM190 63H214V67H190ZM190 67H213V69H190ZM190 69H212V70H190ZM190 70H211V71H190ZM190 71H207V72H190ZM190 72H202V73H190ZM198 82H203V83H198ZM197 83H204V84H197ZM196 84H205V85H196ZM195 85H206V89H195ZM196 89H205V90H196ZM197 90H204V91H197ZM198 91H203V92H198Z");
+  pointer-events: none;
+}
+
+/* Icônes du cadre du dresseur (JPEG 16 × 16 sur fond blanc) : atténuées et arrondies… */
 html:not(.dms-off) #cadreInfos td a > img:not([src*="deco.png"]) {
   filter: brightness(0.82);
   border-radius: 4px;
+}
+
+/* … et, pour les icônes connues, fond blanc découpé au pixel près */
+html:not(.dms-off) #cadreInfos td a > img:is([src*="pokeball.jpg"], [src*="maison.jpg"], [src*="sac.jpg"], [src*="questionmark.jpg"], [src*="pokedex.jpg"], [src*="livre.jpg"], [src*="messagegris.jpg"], [src*="physical.jpg"]) {
+  filter: none;
+  border-radius: 0;
+}
+
+html:not(.dms-off) #cadreInfos td a > img[src*="pokeball.jpg"] {
+  clip-path: path("M5 1H11V2H5ZM3 2H13V3H3ZM2 3H14V5H2ZM1 5H15V11H1ZM2 11H14V13H2ZM3 13H13V14H3ZM5 14H11V15H5Z");
+}
+
+html:not(.dms-off) #cadreInfos td a > img[src*="maison.jpg"] {
+  clip-path: path("M7 1H9V2H7ZM11 1H13V2H11ZM6 2H13V3H6ZM5 3H13V4H5ZM4 4H13V5H4ZM3 5H13V6H3ZM2 6H14V7H2ZM1 7H15V8H1ZM0 8H16V9H0ZM2 9H14V15H2Z");
+}
+
+html:not(.dms-off) #cadreInfos td a > img[src*="sac.jpg"] {
+  clip-path: path("M6 0H9V1H6ZM2 1H13V2H2ZM1 2H14V3H1ZM0 3H15V9H0ZM1 9H14V13H1ZM2 13H13V14H2ZM3 14H12V15H3ZM4 15H11V16H4Z");
+}
+
+html:not(.dms-off) #cadreInfos td a > img[src*="questionmark.jpg"] {
+  clip-path: path("M5 1H10V2H5ZM4 2H11V3H4ZM3 3H6V4H3ZM9 3H12V4H9ZM3 4H5V5H3ZM10 4H12V5H10ZM9 5H12V6H9ZM8 6H11V7H8ZM7 7H10V8H7ZM6 8H9V9H6ZM6 9H8V10H6ZM6 12H8V14H6Z");
+}
+
+html:not(.dms-off) #cadreInfos td a > img[src*="pokedex.jpg"] {
+  clip-path: path("M2 2H12V3H2ZM1 3H13V7H1ZM1 7H14V8H1ZM1 8H15V12H1ZM2 12H14V13H2Z");
+}
+
+html:not(.dms-off) #cadreInfos td a > img[src*="livre.jpg"] {
+  clip-path: path("M1 2H4V3H1ZM11 2H14V3H11ZM1 3H6V4H1ZM9 3H14V4H9ZM0 4H15V13H0ZM6 13H9V14H6Z");
+}
+
+html:not(.dms-off) #cadreInfos td a > img[src*="messagegris.jpg"] {
+  clip-path: path("M6 0H7V1H6ZM5 1H9V2H5ZM4 2H11V3H4ZM4 3H13V4H4ZM3 4H14V6H3ZM2 6H15V8H2ZM1 8H16V9H1ZM0 9H16V10H0ZM0 10H15V11H0ZM1 11H13V12H1ZM1 12H11V13H1ZM2 13H9V14H2ZM2 14H7V15H2ZM3 15H5V16H3Z");
+}
+
+html:not(.dms-off) #cadreInfos td a > img[src*="physical.jpg"] {
+  clip-path: path("M5 0H10V1H5ZM3 1H12V2H3ZM2 2H13V3H2ZM1 3H14V5H1ZM0 5H15V10H0ZM1 10H14V12H1ZM2 12H13V13H2ZM3 13H12V14H3ZM5 14H10V15H5Z");
+}
+
+/* Point d'interrogation noir : éclairci */
+html:not(.dms-off) #cadreInfos td a > img[src*="questionmark.jpg"] {
+  filter: invert(1);
 }
 
 /* Arène : le bandeau du titre, en haut de l'image, est déjà sombre */
