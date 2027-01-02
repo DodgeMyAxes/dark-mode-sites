@@ -827,3 +827,72 @@ html:not(.dms-off) [style*="boutique_ruban_rayon"]::before {
 html:not(.dms-off) [style*="boutique_ruban_rayon"] [style*="#cc0000"] {
   color: #ff8a80 !important;
 }
+
+/* --- Menu principal : images grises (bg-nav.jpg, sep-nav.jpg) remplacées par les couleurs du thème --- */
+
+html:not(.dms-off) #navigation_horizenatl {
+  background: var(--dms-surface) !important;
+}
+
+html:not(.dms-off) #navigation_horizenatl > ul > li:not(:first-child) {
+  background: linear-gradient(var(--dms-border), var(--dms-border)) left center / 1px 60% no-repeat !important;
+}
+
+html:not(.dms-off) #navigation_horizenatl li ul {
+  background: var(--dms-surface) !important;
+}
+
+/* --- Accueil de l'arène : cartes et boutons, images entières au fond blanc ---
+   Inversion par-dessus l'image, limitée à la partie opaque (sans l'ombre portée) ;
+   l'illustration et le bouton « Entrer » des cartes sont évidés, donc intacts. */
+
+html:not(.dms-off) a:has(> img:is([src*="img_arene.png"], [src*="img_champions.png"], [src*="img_dm.png"], [src*="img_tournoi_hebdo.png"], [src*="img_tournois.png"], [src*="bouton_dernier_combats.png"], [src*="bouton_simulateur_combat.png"], [src*="tes_bdges.png"])) {
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+  /* Calque posé sur un pixel entier : sinon découpe et image peuvent se décaler d'un demi-pixel */
+  will-change: transform;
+}
+
+html:not(.dms-off) a:has(> img:is([src*="img_arene.png"], [src*="img_champions.png"], [src*="img_dm.png"], [src*="img_tournoi_hebdo.png"], [src*="img_tournois.png"], [src*="bouton_dernier_combats.png"], [src*="bouton_simulateur_combat.png"], [src*="tes_bdges.png"]))::after {
+  content: "";
+  position: absolute;
+  top: 5px; /* marge haute des images (css2.css) */
+  left: 0;
+  width: 156px;
+  height: 212px;
+  backdrop-filter: invert(0.88) hue-rotate(180deg);
+  pointer-events: none;
+}
+
+html:not(.dms-off) a:has(> img[src*="img_arene.png"])::after {
+  clip-path: path(evenodd, "M3 4H153V209H3ZM9 12H146V114H9ZM57 189H98V204H57Z");
+}
+
+html:not(.dms-off) a:has(> img[src*="img_champions.png"])::after {
+  clip-path: path(evenodd, "M2 4H153V209H2ZM9 12H145V115H9ZM57 189H98V204H57Z");
+}
+
+html:not(.dms-off) a:has(> img[src*="img_dm.png"])::after {
+  clip-path: path(evenodd, "M2 3H153V208H2ZM7 11H147V113H7ZM57 188H98V203H57Z");
+}
+
+html:not(.dms-off) a:has(> img[src*="img_tournoi_hebdo.png"])::after {
+  clip-path: path(evenodd, "M3 3H153V208H3ZM9 12H148V114H9ZM58 188H99V203H58Z");
+}
+
+html:not(.dms-off) a:has(> img[src*="img_tournois.png"])::after {
+  clip-path: path(evenodd, "M3 3H153V208H3ZM8 9H147V112H8ZM57 186H98V201H57Z");
+}
+
+html:not(.dms-off) a:has(> img:is([src*="bouton_dernier_combats.png"], [src*="bouton_simulateur_combat.png"], [src*="tes_bdges.png"]))::after {
+  top: 9px;
+  left: 2px;
+  width: 147px;
+  height: 59px;
+  border-radius: 10px;
+}
+
+html:not(.dms-off) a:has(> img[src*="bouton_simulateur_combat.png"])::after {
+  top: 10px;
+}
