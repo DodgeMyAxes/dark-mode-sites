@@ -704,7 +704,7 @@ html:not(.dms-off) #menu_map img[src*="rectangle_bas"] {
   opacity: 0.115;
 }
 
-/* --- Boutique (achat_pokemon.php) : prix sur bandeau vert clair --- */
+/* --- Boutiques (achat_pokemon.php, Boutique_Rubans.php) : prix sur bandeau vert clair --- */
 
 /* Vert foncé, pour le prix comme pour « Achat » */
 html:not(.dms-off) [style*="#48b868"] {
@@ -713,16 +713,17 @@ html:not(.dms-off) [style*="#48b868"] {
 }
 
 html:not(.dms-off) [style*="#48b868"],
-html:not(.dms-off) [style*="#48b868"] :is(a, a span) {
+html:not(.dms-off) #right_bloc [style*="#48b868"] :is(a, span, [style*="color"]) {
   color: #fff !important;
 }
 
 /* Cases des Pokémon : cadre illustré clair inversé sous le contenu (noms illisibles sinon) */
-html:not(.dms-off) .bg_ach_pok {
+html:not(.dms-off) :is(.bg_ach_pok, [style*="cadre-pkm-r.png"], [style*="boutique_ruban_rayon"]) {
+  position: relative;
   isolation: isolate;
 }
 
-html:not(.dms-off) .bg_ach_pok::before {
+html:not(.dms-off) :is(.bg_ach_pok, [style*="cadre-pkm-r.png"], [style*="boutique_ruban_rayon"])::before {
   content: "";
   position: absolute;
   inset: 1px 1px 2px;
@@ -752,4 +753,13 @@ html:not(.dms-off) #right_bloc > table[width="600"] [style*="color:red"] {
 
 html:not(.dms-off) #right_bloc > table[width="600"] [style*="color:green"] {
   color: #7fd47f !important;
+}
+
+/* Boutique aux rubans : store rouge et titre « Rayon PKM » gardés en haut du panneau */
+html:not(.dms-off) [style*="boutique_ruban_rayon"]::before {
+  inset: 30px 0 0;
+}
+
+html:not(.dms-off) [style*="boutique_ruban_rayon"] [style*="#cc0000"] {
+  color: #ff8a80 !important;
 }
