@@ -896,3 +896,22 @@ html:not(.dms-off) a:has(> img:is([src*="bouton_dernier_combats.png"], [src*="bo
 html:not(.dms-off) a:has(> img[src*="bouton_simulateur_combat.png"])::after {
   top: 10px;
 }
+
+/* --- Fiches des PKM sauvages (hautes herbes…) : gris-vert moyen plutôt que presque noir,
+   trop dur sur le fond vert vif ; voile limité à la fiche, sans ses marges transparentes --- */
+
+html:not(.dms-off) td[style*="fiche-pkm.png"]::before {
+  inset: 3px auto auto calc(50% - 101px) !important; /* prime sur les cadres illustrés (règle à #id) */
+  width: 202px;
+  height: 110px;
+  background-color: rgba(165, 220, 205, 0.2);
+}
+
+/* « Capturer » (violet) et « Combattre » (orange) : éclaircis */
+html:not(.dms-off) td[style*="fiche-pkm.png"] [style*="#a890f0"] {
+  color: #d3c6ff !important;
+}
+
+html:not(.dms-off) td[style*="fiche-pkm.png"] [style*="#d87028"] {
+  color: #ffbd8a !important;
+}
