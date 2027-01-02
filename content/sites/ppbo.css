@@ -730,3 +730,26 @@ html:not(.dms-off) .bg_ach_pok::before {
   backdrop-filter: invert(0.88) hue-rotate(180deg);
   pointer-events: none;
 }
+
+/* --- Pages de confirmation et de résultat (capturer.php…) : titre et tableau sans cadre,
+   posés directement sur le fond de page --- */
+
+html:not(.dms-off) #right_bloc > .center > h1 {
+  color: var(--dms-link) !important;
+}
+
+html:not(.dms-off) #right_bloc > table[width="600"] > tbody > tr > td {
+  color: var(--dms-text) !important;
+}
+
+html:not(.dms-off) #right_bloc > table[width="600"] a:not([style*="color"]) {
+  color: var(--dms-link) !important;
+}
+
+html:not(.dms-off) #right_bloc > table[width="600"] [style*="color:red"] {
+  color: #ff8a80 !important;
+}
+
+html:not(.dms-off) #right_bloc > table[width="600"] [style*="color:green"] {
+  color: #7fd47f !important;
+}
